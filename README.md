@@ -17,6 +17,12 @@ A market board that ranks what is moving across stocks, funds, commodities and c
 - **News room.** A slide-over wire with filters by asset class and an in-app reader.
 - **Daily podcast, "Investment trends by StockScope".** One episode a day, written from that day's snapshot and wire, voiced as two analysts (Maya on the desk, Daniel on sectors), about three minutes. It plays in a docked player while you scroll, with a clickable transcript that seeks.
 
+## Screens
+
+![The board](docs/board.png)
+
+![The daily podcast](docs/podcast.png)
+
 ## Architecture
 
 ```
