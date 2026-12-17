@@ -55,6 +55,11 @@ LLM_MODEL = "deepseek-flash"
 WEEKEND_NOTE = ("NOTE: markets are closed today, so these figures are the last session's close. "
                 "Say 'at the last close' or 'on Friday', never 'today'.\n\n")
 
+PREMARKET_NOTE = ("NOTE: it is pre-market in New York, before the US open. The index and stock figures "
+                  "in FACTS are the previous session's close, with pre-market quotes on top. Frame this as "
+                  "a pre-market briefing: say 'at the last close' or 'on Wednesday', talk about what to "
+                  "watch at the open, and never say the market closed today.\n\n")
+
 SYSTEM = """You write the daily script for "Investment trends by StockScope", a four-minute markets podcast on a stock-news site. Two people on the same desk talk like professionals: Maya (speaker A) runs the markets desk, Daniel (speaker B) covers sectors.
 
 Return JSON only, exactly this shape:
@@ -238,6 +243,15 @@ def collect_facts():
 
 # ---------------------------------------------------------------- writer
 
+def session_note(facts):
+    st = str(facts.get("market_state") or "").upper()
+    if facts.get("day_type") in ("Saturday", "Sunday"):
+        return WEEKEND_NOTE
+    if st.startswith("PRE"):
+        return PREMARKET_NOTE
+    return ""
+
+
 def llm_script(facts):
     key = os.environ.get("DEEPSEEK_API_KEY")
     if not key:
@@ -251,8 +265,7 @@ def llm_script(facts):
         "messages": [
             {"role": "system", "content": SYSTEM},
             {"role": "user", "content": "%sTODAY: %s\n\nFACTS:\n%s\n\nWrite the episode." % (
-                WEEKEND_NOTE if facts.get("day_type") in ("Saturday", "Sunday") else "",
-                facts["date"], json.dumps(facts, separators=(",", ":")))},
+                session_note(facts), facts["date"], json.dumps(facts, separators=(",", ":")))},
         ],
     }
     req = urllib.request.Request(

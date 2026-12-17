@@ -80,4 +80,10 @@ The interface went through a deliberate pass with [**unslop**](https://github.co
 
 ## License
 
-MIT for the code. See `CREDITS.md` for third-party attribution.
+**PolyForm Noncommercial License 1.0.0** for the source code and the site content. You can read it,
+learn from it, fork it and run it for personal or non-commercial use. You may not use it commercially,
+sell it, or ship it inside a product or hosted service without written permission. See `LICENSE`.
+
+The daily podcast scripts and audio, the screenshots and the written copy are © 2026 Shreyas Mishra.
+Third-party notices, including the Apache-2.0 licence for the vendored chart library and the CC BY
+4.0 credit for the design pass, are in `CREDITS.md`.
