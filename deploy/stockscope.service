@@ -1,0 +1,17 @@
+[Unit]
+Description=StockScope — live top stocks board and dossier
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/stockscope
+ExecStart=/usr/bin/env python3 /root/stockscope/server.py
+Environment=STOCKSCOPE_PORT=9181
+Restart=always
+RestartSec=3
+StandardOutput=append:/root/stockscope/service.log
+StandardError=append:/root/stockscope/service.log
+
+[Install]
+WantedBy=multi-user.target

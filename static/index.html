@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>StockScope · Top of the day, week, month and year</title>
+<meta name="description" content="A live ranking of stocks, funds, commodities and crypto. Momentum, news tone and analyst support, with the news and industry benchmarks behind every move, plus a daily two-analyst podcast."/>
+<meta name="theme-color" content="#f5f5f7"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="StockScope"/>
+<meta property="og:url" content="https://stockscope.shreyasmishra.io/"/>
+<meta property="og:title" content="StockScope — the news behind the move"/>
+<meta property="og:description" content="A live ranking of stocks, funds, commodities and crypto. Momentum, headline tone and analyst support in one signal, with the news and industry benchmarks behind every move, plus a daily two-analyst podcast."/>
+<meta property="og:image" content="https://stockscope.shreyasmishra.io/static/og.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="StockScope — the news behind the move"/>
+<meta name="twitter:description" content="Live rankings across stocks, funds, commodities and crypto, the news behind every move, and a daily podcast."/>
+<meta name="twitter:image" content="https://stockscope.shreyasmishra.io/static/og.png"/>
+<link rel="icon" href="/static/favicon.svg?v=2" type="image/svg+xml"/>
+<link rel="stylesheet" href="/static/style.css?v=16"/>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/" aria-label="StockScope home">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 28 28" width="24" height="24"><rect width="28" height="28" rx="7" fill="#111827"/><path d="M6 19 L11 14.5 L14.5 17 L22 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    StockScope
+  </a>
+  <div class="search" role="search">
+    <svg class="search-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+    <input id="q" type="text" placeholder="Search" autocomplete="off" spellcheck="false"
+           role="combobox" aria-expanded="false" aria-controls="sug" aria-label="Search instruments"/>
+    <kbd class="kbd" id="kbd">⌘K</kbd>
+    <div class="sug" id="sug" role="listbox" hidden></div>
+  </div>
+  <div class="tape" aria-hidden="true"><div class="tape-track" id="tape"></div></div>
+  <div class="nav-right">
+    <button class="news-btn" id="news-btn" aria-label="Open the news room"><span class="nb-dot"></span>News</button>
+    <span class="state-chip" id="state"></span>
+    <span class="stamp" id="stamp"></span>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="newsroom" id="newsroom" aria-hidden="true" aria-label="News room">
+  <div class="nr-head">
+    <div class="nr-head-l"><span class="nr-title">News room</span></div>
+    <button class="icon-btn nr-close" id="nr-close" aria-label="Close news room">✕</button>
+  </div>
+  <div class="nr-bar">
+    <div class="nr-filters" id="nr-filters">
+      <button class="chip on" data-cls="all">All</button>
+      <button class="chip" data-cls="stock">Stocks</button>
+      <button class="chip" data-cls="fund">Funds</button>
+      <button class="chip" data-cls="commodity">Commodities</button>
+      <button class="chip" data-cls="crypto">Crypto</button>
+    </div>
+    <button class="nr-refresh" id="nr-refresh" aria-label="Refresh news">↻</button>
+  </div>
+  <div class="nr-views" id="nr-views">
+    <div class="nr-view nr-list" id="nr-list"></div>
+    <div class="nr-view nr-read" id="nr-read"></div>
+  </div>
+</aside>
+
+<main>
+  <section class="hero">
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pdot" id="pdot"></span>Live ranking · <span id="uniCount">-</span> instruments</p>
+        <h1 id="title">Top of the day.</h1>
+        <p class="dek" id="dek">Momentum, live headline tone and analyst support, scored into one signal.</p>
+      </div>
+      <div class="seg" id="tf" role="tablist" aria-label="Timeframe">
+        <button role="tab" data-tf="day" class="on" aria-selected="true">Day</button>
+        <button role="tab" data-tf="week" aria-selected="false">Week</button>
+        <button role="tab" data-tf="month" aria-selected="false">Month</button>
+        <button role="tab" data-tf="year" aria-selected="false">Year</button>
+      </div>
+    </div>
+  </section>
+
+  <nav class="classes" id="classes" aria-label="Asset class"></nav>
+
+  <section class="pulse" id="pulse" aria-label="Market pulse"></section>
+
+
+  <section class="pod" id="pod" aria-label="Daily podcast" hidden>
+    <div class="pod-card">
+      <div class="pod-main">
+        <p class="pod-kicker">Daily podcast · <span id="pod-date">—</span></p>
+        <h2 class="pod-show">Investment trends by StockScope</h2>
+        <p class="pod-ep" id="pod-ep"></p>
+        <div class="pod-ctl">
+          <button class="pod-play" id="pod-play" aria-label="Play episode"></button>
+          <div class="pod-prog">
+            <div class="pod-bar" id="pod-bar" role="slider" aria-label="Seek"><i id="pod-fill"></i></div>
+            <div class="pod-times"><span id="pod-cur">0:00</span><span id="pod-dur">0:00</span></div>
+          </div>
+          <button class="pod-link" id="pod-script-btn">Transcript</button>
+          <button class="pod-link" id="pod-eps-btn">Episodes<span id="pod-n"></span></button>
+        </div>
+      </div>
+      <ul class="pod-bullets" id="pod-bullets"></ul>
+    </div>
+    <div class="pod-panel" id="pod-panel" hidden></div>
+  </section>
+
+  <audio id="pod-audio" preload="none"></audio>
+
+  <section class="inds" id="inds">
+    <div class="inds-head">
+      <h2>Browse by industry</h2>
+      <p>11 sectors · <span id="indTotal">500</span> S&amp;P 500 names · one signal on every list</p>
+    </div>
+    <div class="inds-grid" id="inds-grid"></div>
+    <div class="chips-row" id="screens"></div>
+    <div class="chips-row" id="subs"></div>
+  </section>
+
+  <section class="wrap">
+    <div class="list-card">
+      <div class="filterbar" id="filterbar" hidden></div>
+      <div class="cols" aria-hidden="true">
+        <span>#</span><span>Instrument</span><span></span><span>Return</span><span>Signal</span>
+      </div>
+      <ol class="board" id="board"></ol>
+      <p class="method" id="method"></p>
+    </div>
+
+    <aside class="dossier" id="dossier" aria-label="Instrument dossier">
+      <div class="d-top">
+        <button class="icon-btn back" id="back" aria-label="Back to the list">←</button>
+        <span class="logo lg" id="d-logo"></span>
+        <div class="d-id"><span class="d-sym" id="d-sym">····</span><span class="d-name" id="d-name"></span></div>
+        <button class="icon-btn x" id="close" aria-label="Close">✕</button>
+      </div>
+      <div id="d-body"></div>
+    </aside>
+  </section>
+
+  <footer class="site-foot">
+    <p>StockScope is a data product built by Shreyas Mishra. Prices, fundamentals and headlines come from public sources and are delayed up to 15 minutes. The signal ranks momentum, headline tone and analyst support; it is not investment advice. The daily podcast is scripted from the same data with an LLM and voiced with neural text to speech.</p>
+  </footer>
+</main>
+
+<div class="dock" id="dock" hidden role="region" aria-label="Now playing">
+  <button class="dock-btn" id="dock-btn" aria-label="Play"></button>
+  <button class="dock-skip" id="dock-b15" aria-label="Back 15 seconds">-15s</button>
+  <button class="dock-skip" id="dock-f15" aria-label="Forward 15 seconds">+15s</button>
+  <div class="dock-meta"><span class="dock-t" id="dock-t"></span><span class="dock-s" id="dock-s"></span></div>
+  <span class="dock-time" id="dock-time">0:00</span>
+  <button class="dock-x" id="dock-x" aria-label="Close player">✕</button>
+  <div class="dock-bar"><i id="dock-fill"></i></div>
+</div>
+
+<script src="/static/vendor/lightweight-charts.js"></script>
+<script src="/static/app.js?v=19"></script>
+</body>
+</html>

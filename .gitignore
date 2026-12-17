@@ -1,0 +1,19 @@
+# Local environment: the server reads secrets from the environment, never from files in here.
+.env
+.env.*
+*.env
+
+# Generated at runtime
+data/
+service.log
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Leftover design drafts
+.prev/
+
+.DS_Store

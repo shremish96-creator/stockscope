@@ -1,0 +1,10 @@
+[Unit]
+Description=Investment trends by StockScope - daily podcast episode
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/root/studio/.venv/bin/python /root/stockscope/podcast.py
+TimeoutStartSec=900
+Nice=5
